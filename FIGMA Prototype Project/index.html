@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thememarket — Full Responsive Homepage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ----------------- Variables ----------------- */
+    :root{
+      --purple:#4B0082;
+      --purple-2:#7A00C1;
+      --bg:#f4f6fb;
+      --accent-green:#51b848;
+      --card-shadow: 0 12px 34px rgba(14,18,44,0.06);
+      --soft-shadow: 0 6px 18px rgba(14,18,44,0.06);
+      --muted:#737582;
+      --white:#ffffff;
+      --radius:12px;
+      --container:1180px;
+    }
+
+    /* ----------------- Reset ----------------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:#222;background:var(--white);line-height:1.45;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%;height:auto}
+
+    /* ----------------- Header ----------------- */
+    .site-header{
+      position:sticky;top:0;z-index:1200;
+      background:linear-gradient(90deg,var(--purple),var(--purple-2));
+      color:var(--white);padding:14px 6%;
+      display:flex;align-items:center;gap:18px;box-shadow:0 8px 26px rgba(75,0,130,0.12)
+    }
+    .site-header .container{display:flex;align-items:center;width:100%;max-width:var(--container);margin:0 auto}
+    .logo{font-weight:700;font-size:20px;letter-spacing:0.4px}
+    nav{margin-left:28px;display:flex;gap:18px;align-items:center}
+    nav a{color:rgba(255,255,255,0.95);font-weight:500;font-size:15px;opacity:0.98}
+    nav a:hover{text-decoration:underline}
+    .nav-right{margin-left:auto;display:flex;gap:12px;align-items:center}
+    .chip{background:rgba(255,255,255,0.08);padding:8px 14px;border-radius:22px;font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,0.05);cursor:pointer}
+    .cart{font-size:18px; position: relative; cursor: pointer;}
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--accent-green);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ----------------- Section wrapper ----------------- */
+    section{padding:72px 6%}
+    .container{max-width:var(--container);margin:0 auto}
+
+    /* ----------------- HERO (home-section) ----------------- */
+    .home-section{padding-top:42px;padding-bottom:48px;background:var(--white)}
+    .home-row{display:flex;gap:36px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .home-left{flex:1;min-width:280px}
+    .badge{
+      display:inline-block;background:linear-gradient(90deg,var(--purple),var(--purple-2));
+      color:#fff;padding:10px 20px;border-radius:28px;font-weight:700;box-shadow:var(--soft-shadow)
+    }
+    .hero-title{font-size:40px;line-height:1.06;margin-top:18px;font-weight:700}
+    .hero-title .accent{color:var(--purple)}
+    .hero-desc{max-width:640px;color:var(--muted);margin-top:16px;font-size:15px}
+    .search-row{margin-top:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .search-input{flex:0 0 58%;min-width:220px;padding:14px 16px;border-radius:10px;border:1px solid #e6e8f2;outline:none}
+    .search-btn{background:var(--accent-green);color:#fff;padding:12px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(81,184,72,0.14)}
+    .hero-stats{display:flex;gap:28px;margin-top:22px;color:var(--muted);font-weight:600;font-size:14px;align-items:center}
+
+    .home-right{flex:0 0 420px;min-width:300px;display:flex;justify-content:center;align-items:center}
+    .preview-stack{position:relative;width:420px;height:260px}
+    .preview-card{
+      position:absolute;right:0;border-radius:14px;overflow:hidden;background:#fff;
+      width:320px;height:220px;border:1px solid rgba(18,20,40,0.04);box-shadow:var(--card-shadow);
+      transition:transform .35s cubic-bezier(.2,.9,.3,1);
+    }
+    .preview-card:nth-child(1){right:0;top:10px;transform:rotate(-2deg)}
+    .preview-card:nth-child(2){right:-46px;top:60px;transform:rotate(1deg)}
+    .preview-card:hover{transform:translateY(-10px) scale(1.02)}
+
+    /* ----------------- Category ----------------- */
+    .category-section{background:var(--bg);padding-top:56px;padding-bottom:64px}
+    .category-badge{display:inline-block;background:linear-gradient(90deg,var(--purple),var(--purple-2));color:#fff;padding:10px 30px;border-radius:25px;font-weight:700;margin-bottom:12px}
+    .category-sub{color:var(--muted);margin-bottom:30px}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:0 auto}
+    .cat-card{background:#fff;border-radius:12px;padding:22px;box-shadow:var(--soft-shadow);text-align:center;border:1px solid rgba(18,20,40,0.03);transition:transform .2s ease,box-shadow .2s ease}
+    .cat-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(18,20,40,0.08)}
+    .cat-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px}
+    .cat-title{font-weight:700;margin-bottom:6px}
+    .cat-count{color:var(--muted);font-size:13px}
+
+    /* ----------------- Featured themes ----------------- */
+    .featured-section{background:var(--bg);padding-top:40px;padding-bottom:40px}
+    .featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:18px auto 0}
+    .theme-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(18,20,40,0.04);box-shadow:var(--soft-shadow);transition:transform .25s ease,box-shadow .25s ease}
+    .theme-card:hover{transform:translateY(-12px);box-shadow:0 30px 70px rgba(14,18,44,0.08)}
+    .theme-thumb{height:150px;background:#eee}
+    .theme-meta{padding:14px}
+    .theme-title{font-weight:700;margin-bottom:6px}
+    .theme-sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+    .theme-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .price{font-weight:700}
+    .icon-btn{background:#f6f8fb;border-radius:8px;padding:8px 10px;border:1px solid rgba(18,20,40,0.04);cursor:pointer;transition:transform .16s ease}
+    .icon-btn:hover{transform:translateY(-4px)}
+
+    /* ----------------- Trending & Trusted ----------------- */
+    .trending-section{background:var(--bg);padding-top:56px;padding-bottom:36px}
+    .trending-row{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .trend-thumb{width:260px;height:120px;border-radius:12px;overflow:hidden;box-shadow:var(--soft-shadow);background:#fff;border:1px solid rgba(18,20,40,0.03)}
+    .trusted-banner{margin-top:28px;background:linear-gradient(90deg,var(--purple),var(--purple-2));color:#fff;padding:30px;border-radius:8px;text-align:center;box-shadow:0 14px 40px rgba(74,6,120,0.12)}
+    .trusted-grid{display:flex;gap:18px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+    .trusted-item{flex:1;min-width:160px;color:#fff;padding:14px;text-align:center}
+
+    /* ----------------- Best sellers ----------------- */
+    .bestseller-section{background:var(--bg);padding-top:56px;padding-bottom:36px}
+    .bestseller-title{text-align:center;max-width:760px;margin:0 auto}
+    .toggle-pill{display:inline-flex;border-radius:28px;background:#e9eaee;padding:6px;border:1px solid rgba(18,20,40,0.03);gap:6px;margin-top:14px}
+    .pill{padding:8px 20px;border-radius:20px;font-weight:700;cursor:pointer}
+    .pill.active{background:linear-gradient(90deg,var(--accent-green),#8fd89a);box-shadow:0 8px 18px rgba(81,184,72,0.13);color:#fff}
+    .bestseller-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:22px auto}
+
+    /* ----------------- New arrivals ----------------- */
+    .newarrival-section{background:var(--bg);padding-top:56px;padding-bottom:84px}
+    .new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:22px auto}
+    .new-card{background:#fff;border-radius:12px;padding-bottom:8px;border:1px solid rgba(18,20,40,0.04);box-shadow:var(--soft-shadow)}
+    .new-thumb{height:130px;border-radius:8px 8px 0 0;background:#ddd;overflow:hidden}
+    .new-meta{padding:12px}
+    .view-all{color:var(--accent-green);font-weight:700;float:right;margin-top:-8px}
+
+    /* ----------------- Why choose (features) ----------------- */
+    .why-section{background:var(--bg);padding-top:32px;padding-bottom:36px}
+    .why-badge{display:inline-block;background:linear-gradient(90deg,var(--purple),var(--purple-2));color:#fff;padding:10px 28px;border-radius:25px;font-weight:700;margin-bottom:12px}
+    .why-sub{color:var(--muted);margin-bottom:18px}
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:0 auto}
+    .why-card{background:#fff;border-radius:12px;padding:26px;border:1px solid rgba(18,20,40,0.04);box-shadow:var(--soft-shadow);text-align:center;transition:transform .2s ease}
+    .why-card:hover{transform:translateY(-10px)}
+    .why-icon{width:60px;height:60px;border-radius:10px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+
+    /* ----------------- Newsletter ----------------- */
+    .newsletter{background:linear-gradient(90deg,var(--purple),#2b1746);color:#fff;padding:36px;border-radius:8px;margin-top:28px}
+    .newsletter h3{font-size:26px;margin-bottom:8px}
+    .newsletter p{color:rgba(255,255,255,0.85);margin-bottom:14px}
+    .newsletter-row{display:flex;gap:12px;max-width:760px;margin:0 auto;align-items:center}
+    .newsletter input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#fff;outline:none}
+    .newsletter button{background:var(--accent-green);border:none;padding:10px 16px;border-radius:10px;font-weight:700;color:#fff;cursor:pointer}
+
+    /* ----------------- Testimonials ----------------- */
+    .testimonials-section{background:var(--bg);padding-top:36px;padding-bottom:36px}
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:22px auto}
+    .test-card{background:#fff;border-radius:12px;padding:20px;border:1px solid rgba(18,20,40,0.04);box-shadow:var(--soft-shadow);text-align:left}
+    .test-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .avatar{width:52px;height:52px;border-radius:50%;overflow:hidden}
+    .star-row{color:#f6b042;font-size:14px;margin-top:6px}
+
+    /* ----------------- Footer ----------------- */
+    .site-footer{background:linear-gradient(90deg,var(--purple),var(--purple-2));color:#fff;padding:48px 6%}
+    .footer-grid{display:flex;gap:28px;max-width:var(--container);margin:0 auto;flex-wrap:wrap}
+    .footer-left{flex:1;min-width:220px}
+    .footer-col{flex:0 0 160px;min-width:140px}
+    .footer-col a{display:block;color:rgba(255,255,255,0.9);margin-bottom:8px;font-size:14px}
+    .socials{display:flex;gap:10px;margin-top:12px}
+    .social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center}
+
+    /* ----------------- Sign In Modal ----------------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1300;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .modal-container {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 50px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      width: 360px;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    
+    .modal-overlay.active .modal-container {
+      transform: translateY(0);
+    }
+    
+    .modal-container h2 {
+      font-weight: 600;
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+    
+    .modal-container input[type="text"],
+    .modal-container input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+    
+    .modal-container input:focus {
+      border-color: #4a90e2;
+    }
+    
+    .modal-container label {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin: 10px 0;
+      text-align: left;
+    }
+    
+    .modal-container label a {
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .modal-container button {
+      background: #6dc53d;
+      color: #fff;
+      border: none;
+      padding: 12px 0;
+      width: 100%;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .modal-container button:hover {
+      background: #58b32d;
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 18px 0;
+    }
+    
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #ccc;
+    }
+    
+    .divider:not(:empty)::before {
+      margin-right: 10px;
+    }
+    
+    .divider:not(:empty)::after {
+      margin-left: 10px;
+    }
+    
+    /* Google Button */
+    .google-btn {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    
+    .google-btn:hover {
+      background: #f5f5f5;
+    }
+    
+    .google-btn img {
+      width: 20px;
+    }
+    
+    .bottom-text {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #555;
+    }
+    
+    .bottom-text a {
+      color: #e53935;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    
+    /* Close Button (Top Right Corner) */
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #444;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    
+    .close-btn:hover {
+      color: #000;
+    }
+
+    /* ----------------- Shopping Cart ----------------- */
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1400;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .cart-container {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    
+    .cart-overlay.active .cart-container {
+      transform: translateY(0);
+    }
+    
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .cart-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--purple);
+    }
+    
+    .close-cart {
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+    
+    .cart-items {
+      margin-bottom: 20px;
+    }
+    
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .cart-item-img {
+      width: 80px;
+      height: 60px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-right: 15px;
+    }
+    
+    .cart-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .cart-item-details {
+      flex: 1;
+    }
+    
+    .cart-item-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .cart-item-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .quantity-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .quantity {
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+    
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #ff4d4d;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .cart-summary {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .summary-total {
+      font-weight: 700;
+      font-size: 18px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    
+    .cart-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .continue-shopping {
+      flex: 1;
+      background: #f0f0f0;
+      color: #333;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .checkout-btn {
+      flex: 1;
+      background: var(--accent-green);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .empty-cart {
+      text-align: center;
+      padding: 40px 0;
+    }
+    
+    .empty-cart p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    
+    .cart-notification {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: var(--accent-green);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 1500;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    
+    .cart-notification.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----------------- Reveal animation ----------------- */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .64s cubic-bezier(.22,.9,.35,1)}
+    .reveal.in-view{opacity:1;transform:none}
+
+    /* ----------------- Responsive ----------------- */
+    @media (max-width:1100px){
+      .category-grid{grid-template-columns:repeat(3,1fr)}
+      .featured-grid{grid-template-columns:repeat(2,1fr)}
+      .new-grid{grid-template-columns:repeat(2,1fr)}
+      .bestseller-grid{grid-template-columns:repeat(2,1fr)}
+      .why-grid{grid-template-columns:repeat(2,1fr)}
+      .test-grid{grid-template-columns:repeat(2,1fr)}
+      .home-right{display:none}
+    }
+    @media (max-width:720px){
+      nav{display:none}
+      .site-header{padding:12px}
+      section{padding:36px 6%}
+      .category-grid{grid-template-columns:repeat(2,1fr)}
+      .featured-grid{grid-template-columns:1fr}
+      .new-grid{grid-template-columns:1fr}
+      .bestseller-grid{grid-template-columns:1fr}
+      .why-grid{grid-template-columns:1fr}
+      .test-grid{grid-template-columns:1fr}
+      .hero-title{font-size:26px}
+      .newsletter-row{flex-direction:column;gap:12px}
+      .newsletter input{width:100%}
+      .modal-container {
+        width: 90%;
+        padding: 30px;
+      }
+      .cart-container {
+        width: 95%;
+        padding: 20px;
+      }
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cart-item-img {
+        margin-bottom: 10px;
+      }
+      .cart-item-meta {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cart-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="logo">Thememarket</div>
+      <nav role="navigation" aria-label="Main nav">
+        <a href="#home">Home</a>
+        <a href="#categories">Themes</a>
+        <a href="#featured">Featured</a>
+        <a href="#bestsellers">Best Sellers</a>
+        <a href="#newarrivals">New</a>
+      </nav>
+      <div class="nav-right">
+        <div class="chip" id="signInBtn">Sign In</div>
+        <div class="cart" id="cartBtn">
+          🛒
+          <div class="cart-count" id="cartCount">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / HOME -->
+  <section id="home" class="home-section">
+    <div class="container home-row">
+      <div class="home-left reveal">
+        <div class="badge">50,000+ Premium Templates Available</div>
+        <h1 class="hero-title">Build Stunning <span class="accent">Websites Faster</span></h1>
+        <p class="hero-desc">Access thousands of professionally designed WordPress themes and templates. Launch your dream website in minutes, not months.</p>
+
+        <div class="search-row" aria-label="Search templates">
+          <input class="search-input" type="text" placeholder="Search for WordPress, E-commerce...">
+          <button class="search-btn">Search</button>
+        </div>
+
+        <div class="hero-stats" aria-hidden="true">
+          <div>● <strong>12M+</strong> Users <div class="muted" style="display:inline-block;margin-left:6px">Trusted worldwide</div></div>
+          <div>● <strong>4.9/5</strong> Rating <div class="muted" style="display:inline-block;margin-left:6px">From 50k reviews</div></div>
+        </div>
+      </div>
+
+      <div class="home-right reveal" aria-hidden="true">
+        <div class="preview-stack">
+          <div class="preview-card"><img src="images/home.jpg" alt="Template preview 1"></div>
+          <div class="preview-card"><img src="images/home1.jpg" alt="Template preview 2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories" class="category-section">
+    <div class="container" style="text-align:center">
+      <div class="category-badge reveal">Browse by Category</div>
+      <p class="category-sub reveal">Find the perfect template for your project</p>
+
+      <div class="category-grid reveal">
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#e6f0ff,#d7e9ff);color:#1761ff">💻</div>
+          <div class="cat-title">Word Press</div>
+          <div class="cat-count">14,289 Items</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#e9f9ee,#d7f5dc);color:#12a64a">🛍️</div>
+          <div class="cat-title">e Commerce</div>
+          <div class="cat-count">8,562 Items</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#f0e9ff,#e8ddff);color:#6f42c1">📷</div>
+          <div class="cat-title">Photography</div>
+          <div class="cat-count">3,421 Items</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#fff7e6,#fff0d6);color:#f18a16">🏢</div>
+          <div class="cat-title">Business</div>
+          <div class="cat-count">9,156 Items</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#ffeaf3,#ffe0f1);color:#d43f84">📰</div>
+          <div class="cat-title">Blog Magazine</div>
+          <div class="cat-count">5,234 Items</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#fff8e6,#fff0d1);color:#ffb400">📱</div>
+          <div class="cat-title">Mobile Apps</div>
+          <div class="cat-count">2,890 Items</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#ffece6,#ffe2d9);color:#ff5f3a">📣</div>
+          <div class="cat-title">Marketing</div>
+          <div class="cat-count">4,567 Items</div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon" style="background:linear-gradient(45deg,#e8f9f3,#daf5ec);color:#12b28a">⚙️</div>
+          <div class="cat-title">Technology</div>
+          <div class="cat-count">6,123 Items</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED THEMES -->
+<section id="featured" class="featured-section">
+  <div class="container">
+    <div style="text-align:center; position:relative;">
+      <div class="category-badge reveal">Featured WordPress Themes</div>
+      <p class="muted reveal" style="margin-top:10px">
+        Every week, our staff personally hand-pick some of the best new website themes from our collection.
+      </p>
+      <div style="position:absolute; right:0; top:0;">
+        <a href="#" class="search-btn" style="background:var(--accent-green); padding:8px 14px; border-radius:8px; font-weight:500; color:#fff; text-decoration:none;">
+          View all Featured Themes
+        </a>
+      </div>
+    </div>
+
+    <div class="featured-grid reveal" style="margin-top:40px; display:flex; flex-wrap:wrap; justify-content:center; gap:30px;">
+      
+      <!-- Theme Card 1 -->
+      <div class="theme-card" style="background:#fff; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.1); overflow:hidden; width:350px; transition:all .3s ease;">
+        <div class="theme-thumb" style="width:100%; height:200px; overflow:hidden;">
+          <img src="images/flat.png" alt="Flatsome template" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+        <div class="theme-meta" style="padding:20px;">
+          <div class="theme-title" style="font-weight:600; font-size:18px; color:#111;">Flatsome - Multi-Purpose</div>
+          <div class="theme-sub" style="color:#777; font-size:14px; margin-top:4px;">by UX-themes</div>
+          <div class="theme-row" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span class="price" style="font-weight:700; font-size:16px; color:#000;">$99</span>
+              <div class="muted" style="font-size:12px; color:#666;">205 Sales</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="icon-btn add-to-cart" data-id="1" data-name="Flatsome - Multi-Purpose" data-price="99" data-image="images/flat.png" aria-label="Add to cart" style="background:none; border:none; cursor:pointer; font-size:18px;">🛒</button>
+              <button class="icon-btn" aria-label="Live preview" style="background:var(--accent-purple, #7b00ff); color:#fff; border:none; border-radius:20px; padding:6px 14px; cursor:pointer;">Live Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme Card 2 -->
+      <div class="theme-card" style="background:#fff; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.1); overflow:hidden; width:350px; transition:all .3s ease;">
+        <div class="theme-thumb" style="width:100%; height:200px; overflow:hidden;">
+          <img src="images/restaurant.jpg" alt="Restaurant template" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+        <div class="theme-meta" style="padding:20px;">
+          <div class="theme-title" style="font-weight:600; font-size:18px; color:#111;">Restaurant Website</div>
+          <div class="theme-sub" style="color:#777; font-size:14px; margin-top:4px;">by UX-themes</div>
+          <div class="theme-row" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span class="price" style="font-weight:700; font-size:16px; color:#000;">$12</span>
+              <div class="muted" style="font-size:12px; color:#666;">205 Sales</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="icon-btn add-to-cart" data-id="2" data-name="Restaurant Website" data-price="12" data-image="images/restaurant.jpg" style="background:none; border:none; cursor:pointer; font-size:18px;">🛒</button>
+              <button class="icon-btn" style="background:var(--accent-purple, #7b00ff); color:#fff; border:none; border-radius:20px; padding:6px 14px; cursor:pointer;">Live Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme Card 3 -->
+      <div class="theme-card" style="background:#fff; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.1); overflow:hidden; width:350px; transition:all .3s ease;">
+        <div class="theme-thumb" style="width:100%; height:200px; overflow:hidden;">
+          <img src="images/avada.png" alt="Avada template" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+        <div class="theme-meta" style="padding:20px;">
+          <div class="theme-title" style="font-weight:600; font-size:18px; color:#111;">Avada - Website Builder</div>
+          <div class="theme-sub" style="color:#777; font-size:14px; margin-top:4px;">by ThemeFusion</div>
+          <div class="theme-row" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span class="price" style="font-weight:700; font-size:16px; color:#000;">$12</span>
+              <div class="muted" style="font-size:12px; color:#666;">205 Sales</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="icon-btn add-to-cart" data-id="3" data-name="Avada - Website Builder" data-price="12" data-image="images/avada.png" style="background:none; border:none; cursor:pointer; font-size:18px;">🛒</button>
+              <button class="icon-btn" style="background:var(--accent-purple, #7b00ff); color:#fff; border:none; border-radius:20px; padding:6px 14px; cursor:pointer;">Live Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- TRENDING + TRUSTED -->
+  <section class="trending-section">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="category-badge reveal">Trending Collections</div>
+        <p class="muted reveal">Curated collections from our experts</p>
+      </div>
+
+      <div class="trending-row reveal" style="margin-top:18px">
+        <div class="trend-thumb"><img src="images/tc1.png" alt="trend 1" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="trend-thumb"><img src="images/tc2.jpg" alt="trend 2" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="trend-thumb"><img src="images/tc3.png" alt="trend 3" style="width:100%;height:100%;object-fit:cover"></div>
+      </div>
+
+      <div class="trusted-banner reveal" style="margin-top:28px">
+        <h3 style="margin-bottom:6px;font-size:20px;font-weight:800">Trusted by Millions Worldwide</h3>
+        <div class="muted" style="margin-bottom:18px">Join the largest digital marketplace community</div>
+        <div class="trusted-grid">
+          <div class="trusted-item"><strong style="font-size:20px">12M+</strong><div class="muted">Community Members</div></div>
+          <div class="trusted-item"><strong style="font-size:20px">50K+</strong><div class="muted">Digital Products</div></div>
+          <div class="trusted-item"><strong style="font-size:20px">500M+</strong><div class="muted">Total Downloads</div></div>
+          <div class="trusted-item"><strong style="font-size:20px">15K+</strong><div class="muted">Elite Authors</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section id="bestsellers" class="bestseller-section">
+    <div class="container">
+      <div class="bestseller-title reveal">
+        <h3 style="color:var(--purple);font-weight:800">Best Sellers</h3>
+        <p class="muted">Top selling items this period</p>
+
+        <div style="margin-top:12px">
+          <div class="toggle-pill">
+            <div class="pill active">This Week</div>
+            <div class="pill">This Month</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bestseller-grid reveal" style="margin-top:22px">
+        <div class="theme-card">
+          <div class="theme-thumb"><img src="images/flat.png" alt="best 1" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="theme-meta">
+            <div class="theme-title">Flatsome - Multi-Purpose</div>
+            <div class="theme-sub">by UX-themes</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div><strong>$12</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="1" data-name="Flatsome - Multi-Purpose" data-price="12" data-image="images/flat.png">🛒</button>
+                <button class="icon-btn">Live Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-thumb"><img src="images/avada.png" alt="best 2" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="theme-meta">
+            <div class="theme-title">Avada - Website Builder</div>
+            <div class="theme-sub">by UX-themes</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div><strong>$19</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="3" data-name="Avada - Website Builder" data-price="19" data-image="images/avada.png">🛒</button>
+                <button class="icon-btn">Live Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-thumb"><img src="images/FD.jpeg" alt="best 3" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="theme-meta">
+            <div class="theme-title">Food Delivery Website</div>
+            <div class="theme-sub">by UX-themes</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div><strong>$25</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="4" data-name="Food Delivery Website" data-price="25" data-image="images/FD.jpeg">🛒</button>
+                <button class="icon-btn">Live Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section id="newarrivals" class="newarrival-section">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="category-badge reveal">New Arrivals</div>
+        <p class="muted reveal">Fresh templates added this week</p>
+        <a class="view-all" href="#">View All →</a>
+      </div>
+
+      <div class="new-grid reveal" style="margin-top:18px">
+        <div class="new-card">
+          <div class="new-thumb"><img src="images/zenix.jpeg" alt="new 1" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="new-meta">
+            <div style="font-weight:700">Zenix - Modern Dashboard</div>
+            <div class="muted" style="margin-top:6px">by DexignZone</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div><strong>$99</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="5" data-name="Zenix - Modern Dashboard" data-price="99" data-image="images/zenix.jpeg">🛒</button>
+                <button class="icon-btn">Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="new-card">
+          <div class="new-thumb"><img src="images/shop.jpeg" alt="new 2" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="new-meta">
+            <div style="font-weight:700">ShopMaster - eCommerce</div>
+            <div class="muted" style="margin-top:6px">by ThemePure</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div><strong>$36</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="6" data-name="ShopMaster - eCommerce" data-price="36" data-image="images/shop.jpeg">🛒</button>
+                <button class="icon-btn">Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="new-card">
+          <div class="new-thumb"><img src="images/blog.jpeg" alt="new 3" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="new-meta">
+            <div style="font-weight:700">Blogify - Minimal Blog</div>
+            <div class="muted" style="margin-top:6px">by ThemeFusion</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div><strong>$25</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="7" data-name="Blogify - Minimal Blog" data-price="25" data-image="images/blog.jpeg">🛒</button>
+                <button class="icon-btn">Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- more new cards (repeat) -->
+        <div class="new-card">
+          <div class="new-thumb"><img src="images/launch.png" alt="new 4" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="new-meta">
+            <div style="font-weight:700">LaunchPad - SaaS</div>
+            <div class="muted" style="margin-top:6px">by UX-themes</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div><strong>$22</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="8" data-name="LaunchPad - SaaS" data-price="22" data-image="images/launch.png">🛒</button>
+                <button class="icon-btn">Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="new-card">
+          <div class="new-thumb"><img src="images/appflow.jpg" alt="new 5" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="new-meta">
+            <div style="font-weight:700">AppFlow - Mobile App</div>
+            <div class="muted" style="margin-top:6px">by DigitalHub</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div><strong>$52</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="9" data-name="AppFlow - Mobile App" data-price="52" data-image="images/appflow.jpg">🛒</button>
+                <button class="icon-btn">Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="new-card">
+          <div class="new-thumb"><img src="images/creative.jpg" alt="new 6" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="new-meta">
+            <div style="font-weight:700">CreativeStudio - Agency</div>
+            <div class="muted" style="margin-top:6px">by P-THEMES</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div><strong>$15</strong><div class="muted" style="font-size:12px">205 Sales</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn add-to-cart" data-id="10" data-name="CreativeStudio - Agency" data-price="15" data-image="images/creative.jpg">🛒</button>
+                <button class="icon-btn">Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US + NEWSLETTER -->
+  <section class="why-section">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="why-badge reveal">Why Choose Our Marketplace</div>
+        <p class="why-sub reveal">Everything you need to build amazing websites</p>
+      </div>
+
+      <div class="why-grid reveal" style="margin-top:18px">
+        <div class="why-card">
+          <div class="why-icon" style="background:#eefbe9;color:#2b8c2b">🛡️</div>
+          <h4 style="margin-bottom:8px">Quality Guaranteed</h4>
+          <p class="muted">All items are reviewed by our team to ensure the highest standards</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon" style="background:#f1f9ee;color:#22893f">⬇️</div>
+          <h4 style="margin-bottom:8px">Instant Downloads</h4>
+          <p class="muted">Get immediate access to your purchases, no waiting required</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon" style="background:#eef8ff;color:#2a76b8">🎧</div>
+          <h4 style="margin-bottom:8px">24/7 Support</h4>
+          <p class="muted">Our dedicated support team is here to help you anytime</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon" style="background:#fff7e8;color:#f18a16">🔁</div>
+          <h4 style="margin-bottom:8px">Regular Updates</h4>
+          <p class="muted">Authors constantly update items with new features and fixes</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon" style="background:#fff8f0;color:#b27f2f">🏅</div>
+          <h4 style="margin-bottom:8px">Elite Authors</h4>
+          <p class="muted">Work with the best designers and developers in the industry</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon" style="background:#eef9f0;color:#2b9a47">💲</div>
+          <h4 style="margin-bottom:8px">Great Value</h4>
+          <p class="muted">Competitive pricing with frequent sales and special offers</p>
+        </div>
+      </div>
+
+      <div class="newsletter reveal" style="margin-top:28px">
+        <h3>Stay Updated</h3>
+        <p>Get the latest themes, exclusive deals, and design inspiration delivered to your inbox weekly</p>
+        <form class="newsletter-row" onsubmit="event.preventDefault();alert('Subscribed! (demo)')">
+          <input type="email" placeholder="Enter your email" required aria-label="Email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="muted" style="margin-top:10px;font-size:12px">By subscribing, you agree to our Privacy Policy and consent to receive updates</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="category-badge reveal">What Our Customers Say</div>
+        <p class="muted reveal">Join thousands of satisfied customers</p>
+      </div>
+
+      <div class="test-grid reveal" style="margin-top:22px">
+        <div class="test-card">
+          <div class="test-head">
+            <div class="avatar"><img src="images/uswr 2.avif" alt="Sarah Johnson"></div>
+            <div>
+              <div style="font-weight:700">Sarah Johnson</div>
+              <div class="muted">Web Developer</div>
+              <div class="star-row">★★★★★</div>
+            </div>
+          </div>
+          <p class="muted">The quality of themes on this marketplace is outstanding. I've built over 20 client sites using templates from here and they never disappoint.</p>
+        </div>
+
+        <div class="test-card">
+          <div class="test-head">
+            <div class="avatar"><img src="images/uswr 1.avif" alt="Michael Chen"></div>
+            <div>
+              <div style="font-weight:700">Michael Chen</div>
+              <div class="muted">Agency Owner</div>
+              <div class="star-row">★★★★★</div>
+            </div>
+          </div>
+          <p class="muted">As an agency, we rely on high-quality templates to deliver projects quickly. The variety and quality here are unmatched in the industry.</p>
+        </div>
+
+        <div class="test-card">
+          <div class="test-head">
+            <div class="avatar"><img src="images/uswr 3.avif" alt="Emily Rodriguez"></div>
+            <div>
+              <div style="font-weight:700">Emily Rodriguez</div>
+              <div class="muted">Freelance Designer</div>
+              <div class="star-row">★★★★★</div>
+            </div>
+          </div>
+          <p class="muted">I love how easy it is to customize these themes. The documentation is excellent and support from authors is fantastic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-left">
+        <div style="font-weight:800;font-size:20px">ThemeMarket</div>
+        <div class="muted" style="margin-top:12px">All Items<br>WordPress Themes<br>HTML Templates<br>UI Templates<br>Plugins</div>
+        <div class="socials" style="margin-top:14px">
+          <div class="social-btn"><img src="images/facebook.png" alt="Facebook"></div>
+          <div class="social-btn"><img src="images/instagram.png" alt="Instagram"></div>
+          <div class="social-btn"><img src="images/twitter.png" alt="Twitter"></div>
+          <div class="social-btn"><img src="images/linkedin.png" alt="LinkedIn"></div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div style="font-weight:700;margin-bottom:8px">Company</div>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+        <a href="#">Blog</a>
+      </div>
+
+      <div class="footer-col">
+        <div style="font-weight:700;margin-bottom:8px">Support</div>
+        <a href="#">Help Center</a>
+        <a href="#">Documentation</a>
+        <a href="#">Forums</a>
+        <a href="#">Contact Support</a>
+      </div>
+
+      <div class="footer-col">
+        <div style="font-weight:700;margin-bottom:8px">Legal</div>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">License Agreement</a>
+      </div>
+    </div>
+
+    <div style="max-width:var(--container);margin:22px auto 0;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;color:rgba(255,255,255,0.85);font-size:13px;text-align:center">
+      © 2025 ThemeMarket. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal-overlay" id="signInModal">
+    <div class="modal-container">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Sign in</h2>
+      <input type="text" placeholder="Full name" />
+      <input type="email" placeholder="Email" />
+      <label>
+        <input type="checkbox" />
+        I understood the <a href="#">terms & policy.</a>
+      </label>
+      <button>Create Account</button>
+
+      <div class="divider">OR</div>
+
+      <div class="google-btn">
+        <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google icon">
+        Sign in with Google
+      </div>
+
+      <div class="bottom-text">
+        Already have an account ? <a href="#">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-container">
+      <div class="cart-header">
+        <h2 class="cart-title">Your Shopping Cart</h2>
+        <span class="close-cart" id="closeCart">&times;</span>
+      </div>
+      
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items will be dynamically inserted here -->
+        <div class="empty-cart" id="emptyCart">
+          <p>Your cart is empty</p>
+          <button class="continue-shopping" id="continueShopping">Continue Shopping</button>
+        </div>
+      </div>
+      
+      <div class="cart-summary" id="cartSummary" style="display: none;">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span>Free</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total:</span>
+          <span id="total">$0.00</span>
+        </div>
+        
+        <div class="cart-actions">
+          <button class="continue-shopping" id="continueShopping2">Continue Shopping</button>
+          <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART NOTIFICATION -->
+  <div class="cart-notification" id="cartNotification">
+    Item added to cart!
+  </div>
+
+  <!-- ----------------- JS: Reveal + interactions ----------------- -->
+  <script>
+    // Shopping Cart Functionality
+    let cart = [];
+    const cartBtn = document.getElementById('cartBtn');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const emptyCart = document.getElementById('emptyCart');
+    const cartSummary = document.getElementById('cartSummary');
+    const cartCount = document.getElementById('cartCount');
+    const cartNotification = document.getElementById('cartNotification');
+    const continueShopping = document.getElementById('continueShopping');
+    const continueShopping2 = document.getElementById('continueShopping2');
+
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', function() {
+        const id = this.getAttribute('data-id');
+        const name = this.getAttribute('data-name');
+        const price = parseFloat(this.getAttribute('data-price'));
+        const image = this.getAttribute('data-image');
+        
+        addToCart(id, name, price, image);
+        showNotification();
+      });
+    });
+
+    // Add item to cart
+    function addToCart(id, name, price, image) {
+      const existingItem = cart.find(item => item.id === id);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          id,
+          name,
+          price,
+          image,
+          quantity: 1
+        });
+      }
+      
+      updateCart();
+    }
+
+    // Remove item from cart
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCart();
+    }
+
+    // Update quantity
+    function updateQuantity(id, change) {
+      const item = cart.find(item => item.id === id);
+      
+      if (item) {
+        item.quantity += change;
+        
+        if (item.quantity <= 0) {
+          removeFromCart(id);
+        } else {
+          updateCart();
+        }
+      }
+    }
+
+    // Update cart UI
+    function updateCart() {
+      // Update cart count
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      
+      // Update cart items
+      if (cart.length === 0) {
+        emptyCart.style.display = 'block';
+        cartSummary.style.display = 'none';
+      } else {
+        emptyCart.style.display = 'none';
+        cartSummary.style.display = 'block';
+        
+        cartItems.innerHTML = '';
+        
+        cart.forEach(item => {
+          const cartItem = document.createElement('div');
+          cartItem.className = 'cart-item';
+          cartItem.innerHTML = `
+            <div class="cart-item-img">
+              <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="cart-item-details">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-meta">
+                <div class="cart-item-price">$${item.price}</div>
+                <div class="cart-item-actions">
+                  <div class="quantity-control">
+                    <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                    <span class="quantity">${item.quantity}</span>
+                    <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                  </div>
+                  <button class="remove-btn" data-id="${item.id}">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+          cartItems.appendChild(cartItem);
+        });
+        
+        // Add event listeners to quantity buttons
+        document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+          button.addEventListener('click', function() {
+            updateQuantity(this.getAttribute('data-id'), -1);
+          });
+        });
+        
+        document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+          button.addEventListener('click', function() {
+            updateQuantity(this.getAttribute('data-id'), 1);
+          });
+        });
+        
+        // Add event listeners to remove buttons
+        document.querySelectorAll('.remove-btn').forEach(button => {
+          button.addEventListener('click', function() {
+            removeFromCart(this.getAttribute('data-id'));
+          });
+        });
+        
+        // Update totals
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('total').textContent = `$${subtotal.toFixed(2)}`;
+      }
+    }
+
+    // Show notification
+    function showNotification() {
+      cartNotification.classList.add('active');
+      
+      setTimeout(() => {
+        cartNotification.classList.remove('active');
+      }, 3000);
+    }
+
+    // Cart toggle
+    cartBtn.addEventListener('click', () => {
+      cartOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeCart.addEventListener('click', () => {
+      cartOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    continueShopping.addEventListener('click', () => {
+      cartOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    continueShopping2.addEventListener('click', () => {
+      cartOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Close cart when clicking outside
+    cartOverlay.addEventListener('click', (e) => {
+      if (e.target === cartOverlay) {
+        cartOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // Close cart with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cartOverlay.classList.contains('active')) {
+        cartOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // IntersectionObserver reveal
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in-view'); observer.unobserve(e.target) }
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Pill toggle (visual)
+    document.querySelectorAll('.pill').forEach(p=>{
+      p.addEventListener('click',()=> {
+        document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+        p.classList.add('active');
+      });
+    });
+
+    // small hover micro interaction for icon buttons
+    document.querySelectorAll('.icon-btn').forEach(b=>{
+      b.addEventListener('mouseenter',()=>b.style.transform='translateY(-4px)');
+      b.addEventListener('mouseleave',()=>b.style.transform='none');
+    });
+
+    // Smooth scroll offset for sticky header when clicking nav (optional tiny tweak)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click',function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          const headerOffset = document.querySelector('.site-header').offsetHeight;
+          const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+          const offsetPosition = elementPosition - headerOffset - 12;
+          window.scrollTo({top: offsetPosition, behavior: 'smooth'});
+        }
+      });
+    });
+
+    // Sign In Modal Functionality
+    const signInBtn = document.getElementById('signInBtn');
+    const signInModal = document.getElementById('signInModal');
+    const closeModal = document.getElementById('closeModal');
+
+    signInBtn.addEventListener('click', () => {
+      signInModal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+    });
+
+    closeModal.addEventListener('click', () => {
+      signInModal.classList.remove('active');
+      document.body.style.overflow = 'auto'; // Restore scrolling
+    });
+
+    // Close modal when clicking outside the modal container
+    signInModal.addEventListener('click', (e) => {
+      if (e.target === signInModal) {
+        signInModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && signInModal.classList.contains('active')) {
+        signInModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  </script>
+</body>
+</html>
